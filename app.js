@@ -150,7 +150,7 @@
       roman.textContent=state.current.romaji;meaning.className='meaning';meaning.textContent=state.current.en;
       hint.replaceChildren(roman);if(state.current.en)hint.append(document.createElement('br'),meaning);
       state.score++;$('score').textContent=state.score;
-      if(state.advance==='auto')state.timer=setTimeout(next,900);
+      if(state.advance==='auto')state.timer=setTimeout(next,600);
     }
     function isCorrectAnswer(value){
       if(state.spacing==='required'){

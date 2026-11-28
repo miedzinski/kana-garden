@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Kana Garden — Japanese Reading Practice</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+JP:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <div class="app">
+    <header class="topbar">
+      <div class="toolbar">
+        <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme" title="Toggle theme"><svg viewBox="0 0 24 24"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6 8.5 8.5 0 1 0 20.4 14.5Z"/></svg></button>
+        <button class="icon-button" id="chartButton" type="button" aria-label="Kana chart" title="Kana chart"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+        <button class="icon-button" id="helpButton" type="button" aria-label="Help" title="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.7c0 1.8-2.8 2.1-2.8 4M12 17v.1"/></svg></button>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.86 1.86-.06-.06A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.56V20h-2.6v-.04A1.7 1.7 0 0 0 11.4 18.4a1.7 1.7 0 0 0-1.88.34l-.06.06-1.86-1.86.06-.06A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.56-1H6.4v-2.6h.04A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.34-1.88L7.6 8.46 9.46 6.6l.06.06A1.7 1.7 0 0 0 11.4 7a1.7 1.7 0 0 0 1-1.56V5.4H15v.04A1.7 1.7 0 0 0 16 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.86 1.86-.06.06A1.7 1.7 0 0 0 19.4 10.4a1.7 1.7 0 0 0 1.56 1H21v2.6h-.04A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.2 -.7)"/></svg></button>
+      </div>
+      <div class="score">Score: <span id="score">0</span></div>
+    </header>
+    <main class="main">
+      <div class="prompt-wrap"><div class="prompt" id="prompt" lang="ja"></div><div class="segment-hint" id="segmentHint" aria-live="polite"></div><div class="hint" id="hint" aria-live="polite"></div></div>
+      <div class="bottom"><div class="input-shell"><input id="answer" type="text" inputmode="latin" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type romaji" placeholder="type romaji…"></div></div>
+    </main>
+  </div>
+  <div class="scrim" id="settingsScrim" hidden><section class="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="dialog-head"><h2 id="settingsTitle">Settings</h2><button class="icon-button close" type="button" aria-label="Close">✕</button></div><div class="setting"><h3>Practice</h3><div class="segmented" id="modeOptions"></div><p>Practice one kana or words and natural phrases.</p></div><div class="setting" id="lengthSetting"><h3>Phrase components</h3><div class="segmented" id="lengthOptions"></div><p>One component is a single word. Particles and です count as separate components.</p></div><div class="setting"><h3>Script</h3><div class="segmented" id="scriptOptions"></div><p>Natural mode uses the usual mix of hiragana and katakana.</p></div><div class="setting"><h3>Font</h3><div class="segmented" id="fontOptions"></div><p>Noto Sans has no serifs; Noto Serif has small finishing strokes.</p></div><div class="setting" id="spacingSetting"><h3>Romaji spaces</h3><div class="segmented" id="spacingOptions"></div><p>Required mode needs spaces between phrase components. Kana remains unspaced.</p></div><div class="setting"><h3>After a correct answer</h3><div class="segmented" id="advanceOptions"></div><p>In manual mode, press Enter to continue after seeing the answer.</p></div></section></div>
+  <div class="scrim" id="chartScrim" hidden><section class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><div class="dialog-head"><h2 id="chartTitle">Kana chart</h2><button class="icon-button close" type="button" aria-label="Close">✕</button></div><div class="segmented" id="chartOptions"></div><p class="chart-note">A quick reference for common kana and combinations. Small っ doubles the next consonant, and ー lengthens the vowel.</p><div id="chartContent"></div></section></div>
+  <div class="scrim" id="helpScrim" hidden><section class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle">How to play</h2><button class="icon-button close" type="button" aria-label="Close">✕</button></div><p>Practice reading Japanese by typing the romaji for the kana on screen. Hover over a segment if you need a hint.</p><p>Correct answers reveal the reading and, for words and phrases, the English meaning.</p></section></div>
+  <script src="vocabulary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

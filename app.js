@@ -132,7 +132,7 @@
         prompt.append(wrapper);
       }
     }
-    const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ō/g,'ou').replace(/ū/g,'uu').replace(/[^a-z]/g,'').replace(/ou/g,'o').replace(/oo/g,'o').replace(/uu/g,'u');
+    const normalize=s=>s.toLowerCase().replace(/ā/g,'aa').replace(/ī/g,'ii').replace(/ū/g,'uu').replace(/ē/g,'ee').replace(/ō/g,'ou').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'').replace(/oo/g,'ou').replace(/ei/g,'ee');
     const accepted=s=>{let n=normalize(s);return n.replace(/shi/g,'si').replace(/chi/g,'ti').replace(/tsu/g,'tu').replace(/fu/g,'hu').replace(/ji/g,'zi').replace(/sha/g,'sya').replace(/shu/g,'syu').replace(/sho/g,'syo').replace(/cha/g,'tya').replace(/chu/g,'tyu').replace(/cho/g,'tyo')};
     const state={mode:'words',length:1,script:'natural',font:'sans',spacing:'optional',advance:'manual',chart:'hira',score:0,current:null,revealed:false,lastKana:'',timer:null};
     const $=id=>document.getElementById(id);

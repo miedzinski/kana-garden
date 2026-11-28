@@ -8,6 +8,9 @@
     const allCurated=[...nouns,...adjectives,...verbs].map(asWord);
     const allExpanded=expandedWords.map(asWord);
     const allWords=[...new Map([...allCurated,...allExpanded].map(w=>[w.kana+'|'+w.en,w])).values()];
+    // Entries with grammatical particles are phrases despite being stored as one record.
+    const multiwordEntries=new Set('となりのひと かみのけ こどものひ きせつのかわりめ てんのがわ ひのいり ひので むだにする'.split(' '));
+    const singleWords=allWords.filter(w=>!multiwordEntries.has(w.kana));
     const byKana=new Map([...allExpanded,...allCurated].map(w=>[w.kana,w]));
     const expandedByKind=kind=>allExpanded.filter(w=>w.kind===kind);
     // Destination templates use places a person can naturally visit.
@@ -48,7 +51,7 @@
     function make(parts,en){return {parts,kana:parts.map(p=>p.kana).join(''),romaji:parts.map(p=>p.romaji).join(' '),en};}
     const thirdPerson=verb=>verb==='study'?'studies':verb.endsWith('ch')||verb.endsWith('s')?verb+'es':verb+'s';
     function makePhrase(length){
-      if(length===1){const w=pick(allWords);return make([w],w.en)}
+      if(length===1){const w=pick(singleWords);return make([w],w.en)}
       if(length===2){
         if(Math.random()<.32){const [a,n]=pick(adjectiveCombinations);return make([a,n],`${a.en.split(' or ')[0]} ${n.en}`)}
         if(Math.random()<.52){const n=pick(commonFoods),a=W('おいしい');return make([a,n],`delicious ${n.en}`)}

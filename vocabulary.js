@@ -1,5 +1,3 @@
-// Local vocabulary. Each entry is [kana, romaji, English, category].
-// Loaded directly by index.html, so the site works on GitHub Pages and from a local file.
 window.KANA_VOCABULARY = {
   nouns: [
     ["あさ", "asa", "morning", "noun"],
